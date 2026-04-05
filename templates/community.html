@@ -1,0 +1,258 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Community - CLG LIFE WITH ME</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+    <style>
+        html {
+            overflow: auto;
+        }
+
+        .nav-menu {
+            position: fixed;
+            top: 20px;
+            left: 50%;
+            transform: translateX(-50%);
+            z-index: 100;
+            display: flex;
+            gap: 15px;
+            backdrop-filter: blur(10px);
+            padding: 15px 30px;
+            border-radius: 30px;
+            background: rgba(255, 0, 0, 0.1);
+            border: 2px solid rgba(255, 0, 0, 0.3);
+        }
+
+        .nav-link {
+            padding: 10px 20px;
+            background: linear-gradient(135deg, #ff0000, #cc0000);
+            color: white;
+            border: none;
+            border-radius: 20px;
+            cursor: pointer;
+            font-weight: bold;
+            font-size: 0.9rem;
+            text-decoration: none;
+            transition: all 0.3s;
+            display: inline-block;
+        }
+
+        .nav-link:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 10px 25px rgba(255, 0, 0, 0.6);
+        }
+
+        .nav-link.active {
+            background: linear-gradient(135deg, #00ffd5, #00cc99);
+            color: #0f0f0f;
+        }
+
+        body {
+            background: linear-gradient(135deg, #0f0f0f, #1a1a1a, #282828);
+            position: relative;
+            overflow-x: hidden;
+        }
+
+        .community-header {
+            width: 100%;
+            padding: 100px 50px 50px 50px;
+            background: linear-gradient(135deg, rgba(15, 15, 15, 0.95), rgba(26, 26, 26, 0.95), rgba(40, 40, 40, 0.95));
+            backdrop-filter: blur(10px);
+            border-bottom: 2px solid rgba(255, 0, 0, 0.3);
+        }
+
+        .community-header h1 {
+            font-size: 3.5rem;
+            background: linear-gradient(120deg, #ff0000, #00ffd5, #ff0000);
+            background-size: 200% auto;
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            animation: gradientShift 3s linear infinite;
+            margin-bottom: 15px;
+        }
+
+        @keyframes gradientShift {
+            0% { background-position: 0% center; }
+            100% { background-position: 200% center; }
+        }
+
+        .community-header p {
+            font-size: 1.3rem;
+            color: #ffffff;
+            margin-bottom: 30px;
+        }
+
+        .community-buttons {
+            display: flex;
+            gap: 20px;
+        }
+
+        .community-buttons button {
+            padding: 15px 40px;
+            font-size: 1.1rem;
+            border: none;
+            border-radius: 30px;
+            cursor: pointer;
+            transition: all 0.3s;
+            font-weight: bold;
+            text-transform: uppercase;
+        }
+
+        .btn-primary {
+            background: linear-gradient(135deg, #ff0000, #cc0000);
+            color: white;
+        }
+
+        .btn-primary:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 15px 30px rgba(255, 0, 0, 0.8);
+        }
+
+        .btn-back {
+            background: linear-gradient(135deg, #00ffd5, #00cc99);
+            color: #0f0f0f;
+        }
+
+        .btn-back:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 15px 30px rgba(0, 255, 213, 0.8);
+        }
+
+        .community-section {
+            padding: 60px 50px;
+        }
+
+        .community-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 30px;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .member-card {
+            background: linear-gradient(135deg, rgba(255, 0, 0, 0.1), rgba(26, 26, 26, 0.8));
+            border: 2px solid rgba(255, 0, 0, 0.3);
+            border-radius: 15px;
+            padding: 30px;
+            text-align: center;
+            transition: all 0.3s;
+            animation: fadeInUp 0.6s ease-out forwards;
+            opacity: 0;
+        }
+
+        @keyframes fadeInUp {
+            from { opacity: 0; transform: translateY(30px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .member-card:nth-child(1) { animation-delay: 0.1s; }
+        .member-card:nth-child(2) { animation-delay: 0.2s; }
+        .member-card:nth-child(3) { animation-delay: 0.3s; }
+        .member-card:nth-child(4) { animation-delay: 0.4s; }
+
+        .member-card:hover {
+            transform: translateY(-15px);
+            box-shadow: 0 25px 60px rgba(255, 0, 0, 0.4);
+        }
+
+        .member-icon {
+            font-size: 70px;
+            margin-bottom: 15px;
+        }
+
+        .member-card h3 {
+            font-size: 1.5rem;
+            color: #00ffd5;
+            margin-bottom: 10px;
+        }
+
+        .member-card p {
+            color: #b0b0b0;
+            font-size: 1rem;
+            margin-bottom: 20px;
+        }
+
+        .member-role {
+            display: inline-block;
+            background: linear-gradient(135deg, #ff0000, #cc0000);
+            color: white;
+            padding: 8px 20px;
+            border-radius: 20px;
+            font-size: 0.9rem;
+            font-weight: bold;
+        }
+
+        /* Floating YouTube icons */
+        .yt-float {
+            position: fixed;
+            font-size: 80px;
+            color: rgba(255, 0, 0, 0.08);
+            pointer-events: none;
+            animation: ytFloat 12s ease-in-out infinite;
+            z-index: 0;
+        }
+
+        .yt-1 { top: 15%; left: 3%; }
+        .yt-2 { top: 40%; right: 5%; animation-duration: 15s; }
+
+        @keyframes ytFloat {
+            0%, 100% { transform: translateY(0) rotate(0deg); }
+            50% { transform: translateY(-40px) rotate(20deg); }
+        }
+    </style>
+</head>
+<body>
+
+<div class="nav-menu">
+    <button class="nav-link" onclick="window.location.href='/'">Home</button>
+    <button class="nav-link" onclick="window.location.href='/page-02'">Videos</button>
+    <button class="nav-link" onclick="window.location.href='/gallery'">Gallery</button>
+    <button class="nav-link active" onclick="window.location.href='/community'">Community</button>
+    <button class="nav-link" onclick="window.location.href='/contact'">Contact</button>
+</div>
+
+<div class="yt-float yt-1">▶</div>
+<div class="yt-float yt-2">▶</div>
+
+<div class="community-header">
+    <h1>Community & Collaborations</h1>
+    <p>Meet our amazing team and collaborators</p>
+    <div class="community-buttons">
+        <button class="btn-primary">👥 Join Us</button>
+    </div>
+</div>
+
+<div class="community-section">
+    <div class="community-grid">
+        <div class="member-card">
+            <div class="member-icon">👨‍💼</div>
+            <h3>Dilip Kumar</h3>
+            <p>Founder & Content Creator</p>
+            <span class="member-role">Channel Lead</span>
+        </div>
+        <div class="member-card">
+            <div class="member-icon">👥</div>
+            <h3>Community Team</h3>
+            <p>Passionate content enthusiasts</p>
+            <span class="member-role">Team Members</span>
+        </div>
+        <div class="member-card">
+            <div class="member-icon">🤝</div>
+            <h3>Collaborators</h3>
+            <p>Amazing creators we work with</p>
+            <span class="member-role">Partners</span>
+        </div>
+        <div class="member-card">
+            <div class="member-icon">⭐</div>
+            <h3>Supporters</h3>
+            <p>Our incredible community</p>
+            <span class="member-role">Followers</span>
+        </div>
+    </div>
+</div>
+
+</body>
+</html>

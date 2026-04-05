@@ -1,0 +1,274 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Contact - CLG LIFE WITH ME</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+    <style>
+        html {
+            overflow: auto;
+        }
+
+        .nav-menu {
+            position: fixed;
+            top: 20px;
+            left: 50%;
+            transform: translateX(-50%);
+            z-index: 100;
+            display: flex;
+            gap: 15px;
+            backdrop-filter: blur(10px);
+            padding: 15px 30px;
+            border-radius: 30px;
+            background: rgba(255, 0, 0, 0.1);
+            border: 2px solid rgba(255, 0, 0, 0.3);
+        }
+
+        .nav-link {
+            padding: 10px 20px;
+            background: linear-gradient(135deg, #ff0000, #cc0000);
+            color: white;
+            border: none;
+            border-radius: 20px;
+            cursor: pointer;
+            font-weight: bold;
+            font-size: 0.9rem;
+            text-decoration: none;
+            transition: all 0.3s;
+            display: inline-block;
+        }
+
+        .nav-link:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 10px 25px rgba(255, 0, 0, 0.6);
+        }
+
+        .nav-link.active {
+            background: linear-gradient(135deg, #00ffd5, #00cc99);
+            color: #0f0f0f;
+        }
+
+        body {
+            background: linear-gradient(135deg, #0f0f0f, #1a1a1a, #282828);
+            position: relative;
+            overflow-x: hidden;
+        }
+
+        .contact-header {
+            width: 100%;
+            padding: 100px 50px 50px 50px;
+            background: linear-gradient(135deg, rgba(15, 15, 15, 0.95), rgba(26, 26, 26, 0.95), rgba(40, 40, 40, 0.95));
+            backdrop-filter: blur(10px);
+            border-bottom: 2px solid rgba(255, 0, 0, 0.3);
+        }
+
+        .contact-header h1 {
+            font-size: 3.5rem;
+            background: linear-gradient(120deg, #ff0000, #00ffd5, #ff0000);
+            background-size: 200% auto;
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            animation: gradientShift 3s linear infinite;
+            margin-bottom: 15px;
+        }
+
+        @keyframes gradientShift {
+            0% { background-position: 0% center; }
+            100% { background-position: 200% center; }
+        }
+
+        .contact-header p {
+            font-size: 1.3rem;
+            color: #ffffff;
+            margin-bottom: 30px;
+        }
+
+        .contact-buttons {
+            display: flex;
+            gap: 20px;
+        }
+
+        .contact-buttons button {
+            padding: 15px 40px;
+            font-size: 1.1rem;
+            border: none;
+            border-radius: 30px;
+            cursor: pointer;
+            transition: all 0.3s;
+            font-weight: bold;
+            text-transform: uppercase;
+        }
+
+        .btn-back {
+            background: linear-gradient(135deg, #00ffd5, #00cc99);
+            color: #0f0f0f;
+        }
+
+        .btn-back:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 15px 30px rgba(0, 255, 213, 0.8);
+        }
+
+        .contact-section {
+            padding: 60px 50px;
+        }
+
+        .contact-container {
+            max-width: 900px;
+            margin: 0 auto;
+        }
+
+        .social-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 30px;
+            margin-top: 40px;
+        }
+
+        .social-card {
+            background: linear-gradient(135deg, rgba(255, 0, 0, 0.1), rgba(26, 26, 26, 0.8));
+            border: 2px solid rgba(255, 0, 0, 0.3);
+            border-radius: 15px;
+            padding: 30px;
+            text-align: center;
+            cursor: pointer;
+            transition: all 0.3s;
+            animation: fadeInUp 0.6s ease-out forwards;
+            opacity: 0;
+        }
+
+        @keyframes fadeInUp {
+            from { opacity: 0; transform: translateY(30px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .social-card:nth-child(1) { animation-delay: 0.1s; }
+        .social-card:nth-child(2) { animation-delay: 0.2s; }
+        .social-card:nth-child(3) { animation-delay: 0.3s; }
+        .social-card:nth-child(4) { animation-delay: 0.4s; }
+        .social-card:nth-child(5) { animation-delay: 0.5s; }
+
+        .social-card:hover {
+            transform: translateY(-15px);
+            box-shadow: 0 25px 60px rgba(255, 0, 0, 0.4);
+            border-color: rgba(255, 0, 0, 0.5);
+        }
+
+        .social-icon {
+            font-size: 80px;
+            margin-bottom: 20px;
+        }
+
+        .social-card h3 {
+            font-size: 1.5rem;
+            color: #00ffd5;
+            margin-bottom: 10px;
+        }
+
+        .social-card p {
+            color: #b0b0b0;
+            font-size: 1rem;
+            margin-bottom: 20px;
+        }
+
+        .social-link {
+            display: inline-block;
+            background: linear-gradient(135deg, #ff0000, #cc0000);
+            color: white;
+            padding: 10px 30px;
+            border-radius: 25px;
+            text-decoration: none;
+            font-weight: bold;
+            transition: all 0.3s;
+            border: none;
+            cursor: pointer;
+        }
+
+        .social-link:hover {
+            box-shadow: 0 10px 25px rgba(255, 0, 0, 0.6);
+            transform: scale(1.05);
+        }
+
+        /* Floating YouTube icons */
+        .yt-float {
+            position: fixed;
+            font-size: 80px;
+            color: rgba(255, 0, 0, 0.08);
+            pointer-events: none;
+            animation: ytFloat 12s ease-in-out infinite;
+            z-index: 0;
+        }
+
+        .yt-1 { top: 15%; left: 3%; }
+        .yt-2 { top: 40%; right: 5%; animation-duration: 15s; }
+
+        @keyframes ytFloat {
+            0%, 100% { transform: translateY(0) rotate(0deg); }
+            50% { transform: translateY(-40px) rotate(20deg); }
+        }
+    </style>
+</head>
+<body>
+
+<div class="nav-menu">
+    <button class="nav-link" onclick="window.location.href='/'">Home</button>
+    <button class="nav-link" onclick="window.location.href='/page-02'">Videos</button>
+    <button class="nav-link" onclick="window.location.href='/gallery'">Gallery</button>
+    <button class="nav-link" onclick="window.location.href='/community'">Community</button>
+    <button class="nav-link active" onclick="window.location.href='/contact'">Contact</button>
+</div>
+
+<div class="yt-float yt-1">▶</div>
+<div class="yt-float yt-2">▶</div>
+
+<div class="contact-header">
+    <h1>Contact & Social Media</h1>
+    <p>Connect with us on all platforms</p>
+    <div class="contact-buttons">
+    </div>
+</div>
+
+<div class="contact-section">
+    <div class="contact-container">
+        <div class="social-grid">
+            <div class="social-card">
+                <div class="social-icon">▶️</div>
+                <h3>YouTube</h3>
+                <p>Watch all our videos</p>
+                <button class="social-link" onclick="window.open('https://www.youtube.com/@clglifewithme', '_blank')">Subscribe</button>
+            </div>
+
+            <div class="social-card">
+                <div class="social-icon">📷</div>
+                <h3>Instagram</h3>
+                <p>Follow for updates</p>
+                <button class="social-link" onclick="window.open('https://www.instagram.com/clg_life_with_me?igsh=MW1xaHJncHVtenIycw==', '_blank')">Follow</button>
+            </div>
+
+            <div class="social-card">
+                <div class="social-icon">𝕏</div>
+                <h3>X</h3>
+                <p>Latest announcements</p>
+                <button class="social-link" onclick="window.open('https://x.com/medagem97832', '_blank')">Follow</button>
+            </div>
+
+            <div class="social-card">
+                <div class="social-icon">🎮</div>
+                <h3>Discord</h3>
+                <p>Join our community</p>
+                <button class="social-link" onclick="window.open('https://discord.gg/gCbgXj5h', '_blank')">Follow</button>
+            </div>
+
+            <div class="social-card">
+                <div class="social-icon">📧</div>
+                <h3>Email</h3>
+                <p>Get in touch with us</p>
+                <button class="social-link" onclick="window.open('https://mail.google.com/mail/u/0/?view=cm&fs=1&to=messagemdilip@gmail.com', '_blank')">Contact Me</button>
+            </div>
+        </div>
+    </div>
+</div>
+
+</body>
+</html>

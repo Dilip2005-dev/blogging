@@ -1,0 +1,602 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>My Videos - CLG LIFE WITH ME</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+    <style>
+        html {
+            overflow: auto;
+        }
+
+        .nav-menu {
+            position: fixed;
+            top: 20px;
+            left: 50%;
+            transform: translateX(-50%);
+            z-index: 100;
+            display: flex;
+            gap: 15px;
+            backdrop-filter: blur(10px);
+            padding: 15px 30px;
+            border-radius: 30px;
+            background: rgba(255, 0, 0, 0.1);
+            border: 2px solid rgba(255, 0, 0, 0.3);
+        }
+
+        .nav-link {
+            padding: 10px 20px;
+            background: linear-gradient(135deg, #ff0000, #cc0000);
+            color: white;
+            border: none;
+            border-radius: 20px;
+            cursor: pointer;
+            font-weight: bold;
+            font-size: 0.9rem;
+            text-decoration: none;
+            transition: all 0.3s;
+            display: inline-block;
+        }
+
+        .nav-link:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 10px 25px rgba(255, 0, 0, 0.6);
+        }
+
+        .nav-link.active {
+            background: linear-gradient(135deg, #00ffd5, #00cc99);
+            color: #0f0f0f;
+        }
+
+        body {
+            display: flex;
+            flex-direction: column;
+            background: linear-gradient(135deg, #0f0f0f, #1a1a1a, #282828);
+            position: relative;
+            overflow-x: hidden;
+        }
+
+        /* Animated background elements */
+        body::before {
+            content: '';
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: 
+                radial-gradient(circle at 10% 20%, rgba(255, 0, 0, 0.15) 0%, transparent 50%),
+                radial-gradient(circle at 90% 80%, rgba(255, 0, 0, 0.1) 0%, transparent 50%);
+            pointer-events: none;
+            z-index: 0;
+            animation: bgPulse 10s ease-in-out infinite;
+        }
+
+        @keyframes bgPulse {
+            0%, 100% { opacity: 0.7; }
+            50% { opacity: 1; }
+        }
+
+        .channel-container {
+            display: flex;
+            flex-direction: column;
+            min-height: 100vh;
+            position: relative;
+            z-index: 2;
+        }
+
+        .channel-header {
+            width: 100%;
+            padding: 100px 50px 50px 50px;
+            background: linear-gradient(135deg, rgba(15, 15, 15, 0.95), rgba(26, 26, 26, 0.95), rgba(40, 40, 40, 0.95));
+            backdrop-filter: blur(10px);
+            position: relative;
+            border-bottom: 2px solid rgba(255, 0, 0, 0.3);
+        }
+
+        .header-content {
+            max-width: 1200px;
+            margin: 0 auto;
+            width: 100%;
+        }
+
+        .channel-header h1 {
+            font-size: 3.5rem;
+            margin-bottom: 15px;
+            background: linear-gradient(120deg, #ff0000, #00ffd5, #ff0000);
+            background-size: 200% auto;
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            animation: gradientShift 3s linear infinite, titleBounce 2s ease-in-out infinite;
+        }
+
+        @keyframes gradientShift {
+            0% { background-position: 0% center; }
+            100% { background-position: 200% center; }
+        }
+
+        @keyframes titleBounce {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-10px); }
+        }
+
+        .channel-header p {
+            font-size: 1.3rem;
+            margin-bottom: 30px;
+            color: #ffffff;
+            animation: fadeInUp 0.8s ease-out 0.2s backwards;
+        }
+
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(20px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .channel-buttons {
+            display: flex;
+            gap: 20px;
+            flex-wrap: wrap;
+            animation: fadeInUp 0.8s ease-out 0.4s backwards;
+        }
+
+        .channel-buttons button {
+            padding: 15px 40px;
+            font-size: 1.1rem;
+            border: none;
+            border-radius: 30px;
+            cursor: pointer;
+            transition: all 0.3s;
+            font-weight: bold;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .btn-subscribe {
+            background: linear-gradient(135deg, #ff0000, #cc0000);
+            color: white;
+            box-shadow: 0 5px 15px rgba(255, 0, 0, 0.4);
+        }
+
+        .btn-subscribe:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 15px 30px rgba(255, 0, 0, 0.8);
+        }
+
+        .btn-back {
+            background: linear-gradient(135deg, #00ffd5, #00cc99);
+            color: #0f0f0f;
+            box-shadow: 0 5px 15px rgba(0, 255, 213, 0.4);
+        }
+
+        .btn-back:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 15px 30px rgba(0, 255, 213, 0.8);
+        }
+
+        .videos-section {
+            width: 100%;
+            padding: 50px;
+            background: linear-gradient(135deg, rgba(15, 15, 15, 0.9), rgba(26, 26, 26, 0.9), rgba(40, 40, 40, 0.9));
+        }
+
+        .videos-container {
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .videos-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 30px;
+            margin-top: 40px;
+        }
+
+        .video-card {
+            border-radius: 15px;
+            overflow: hidden;
+            background: rgba(26, 26, 26, 0.8);
+            border: 2px solid rgba(255, 0, 0, 0.2);
+            box-shadow: 0 20px 40px rgba(255, 0, 0, 0.2);
+            transition: all 0.4s cubic-bezier(0.34, 1.56, 0.64, 1);
+            opacity: 0;
+            transform: translateY(50px);
+            animation: slideInCard 0.6s ease-out forwards;
+        }
+
+        .video-card:nth-child(1) { animation-delay: 0.1s; }
+        .video-card:nth-child(2) { animation-delay: 0.2s; }
+        .video-card:nth-child(3) { animation-delay: 0.3s; }
+        .video-card:nth-child(4) { animation-delay: 0.4s; }
+        .video-card:nth-child(5) { animation-delay: 0.5s; }
+        .video-card:nth-child(6) { animation-delay: 0.6s; }
+        .video-card:nth-child(7) { animation-delay: 0.7s; }
+        .video-card:nth-child(8) { animation-delay: 0.8s; }
+        .video-card:nth-child(9) { animation-delay: 0.9s; }
+        .video-card:nth-child(10) { animation-delay: 1s; }
+        .video-card:nth-child(11) { animation-delay: 1.1s; }
+        .video-card:nth-child(12) { animation-delay: 1.2s; }
+        .video-card:nth-child(13) { animation-delay: 1.3s; }
+        .video-card:nth-child(14) { animation-delay: 1.4s; }
+        .video-card:nth-child(15) { animation-delay: 1.5s; }
+
+        @keyframes slideInCard {
+            from {
+                opacity: 0;
+                transform: translateY(50px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .video-card:hover {
+            transform: translateY(-20px);
+            box-shadow: 0 40px 80px rgba(255, 0, 0, 0.4);
+            border-color: rgba(255, 0, 0, 0.5);
+        }
+
+        .video-wrapper {
+            position: relative;
+            width: 100%;
+            padding-bottom: 56.25%;
+            height: 0;
+            overflow: hidden;
+        }
+
+        .video-wrapper iframe {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            border: none;
+        }
+
+        .video-info {
+            padding: 20px;
+            background: linear-gradient(135deg, rgba(255, 0, 0, 0.05), rgba(0, 255, 213, 0.05));
+        }
+
+        .video-number {
+            display: inline-block;
+            background: linear-gradient(135deg, #ff0000, #cc0000);
+            color: white;
+            padding: 5px 15px;
+            border-radius: 20px;
+            font-size: 0.9rem;
+            font-weight: bold;
+            margin-bottom: 10px;
+        }
+
+        /* Floating elements */
+        .channel-header::before {
+            content: '▶';
+            position: absolute;
+            font-size: 80px;
+            color: rgba(255, 0, 0, 0.1);
+            top: 10%;
+            right: 5%;
+            animation: floatIcon 8s ease-in-out infinite;
+            z-index: 0;
+            pointer-events: none;
+        }
+
+        @keyframes floatIcon {
+            0%, 100% {
+                transform: translateY(0px) rotate(0deg);
+            }
+            50% {
+                transform: translateY(-30px) rotate(15deg);
+            }
+        }
+
+        /* Decorative elements */
+        .decoration {
+            position: fixed;
+            font-size: 60px;
+            color: rgba(255, 0, 0, 0.08);
+            pointer-events: none;
+            z-index: 1;
+        }
+
+        .deco-1 {
+            top: 20%;
+            left: 5%;
+            animation: float1 12s ease-in-out infinite;
+        }
+
+        .deco-2 {
+            bottom: 15%;
+            right: 8%;
+            animation: float2 14s ease-in-out infinite;
+        }
+
+        @keyframes float1 {
+            0%, 100% { transform: translateY(0px) rotate(0deg); }
+            50% { transform: translateY(-40px) rotate(20deg); }
+        }
+
+        @keyframes float2 {
+            0%, 100% { transform: translateX(0px); }
+            50% { transform: translateX(-30px); }
+        }
+
+        /* Parallax motion */
+        .video-card {
+            will-change: transform;
+        }
+
+        /* Floating YouTube icons */
+        .yt-float {
+            position: fixed;
+            font-size: 80px;
+            color: rgba(255, 0, 0, 0.08);
+            pointer-events: none;
+            animation: ytFloat 12s ease-in-out infinite;
+            z-index: 0;
+        }
+
+        .yt-1 { top: 15%; left: 3%; }
+        .yt-2 { top: 40%; right: 5%; animation-duration: 15s; }
+        .yt-3 { bottom: 20%; left: 45%; animation-duration: 18s; }
+
+        @keyframes ytFloat {
+            0%, 100% {
+                transform: translateY(0) rotate(0deg);
+            }
+            50% {
+                transform: translateY(-40px) rotate(20deg);
+            }
+        }
+
+        /* Page entrance animation */
+        body {
+            animation: pageFade 0.8s ease-in-out;
+        }
+
+        @keyframes pageFade {
+            from {
+                opacity: 0;
+                transform: scale(0.98);
+            }
+            to {
+                opacity: 1;
+                transform: scale(1);
+            }
+        }
+
+        /* Professional hover glow */
+        .video-wrapper {
+            position: relative;
+        }
+
+        .video-wrapper::after {
+            content: '';
+            position: absolute;
+            inset: 0;
+            background: linear-gradient(
+                120deg,
+                transparent,
+                rgba(255, 0, 0, 0.2),
+                transparent
+            );
+            opacity: 0;
+            transition: opacity 0.4s;
+            pointer-events: none;
+        }
+
+        .video-card:hover .video-wrapper::after {
+            opacity: 1;
+        }
+    </style>
+</head>
+<body>
+
+<div class="nav-menu">
+    <button class="nav-link" onclick="window.location.href='/'">Home</button>
+    <button class="nav-link active" onclick="window.location.href='/page-02'">Videos</button>
+    <button class="nav-link" onclick="window.location.href='/gallery'">Gallery</button>
+    <button class="nav-link" onclick="window.location.href='/community'">Community</button>
+    <button class="nav-link" onclick="window.location.href='/contact'">Contact</button>
+</div>
+
+<div class="yt-float yt-1">▶</div>
+<div class="yt-float yt-2">▶</div>
+<div class="yt-float yt-3">▶</div>
+
+<div class="decoration deco-1">▶</div>
+<div class="decoration deco-2">▶</div>
+
+<div class="channel-container">
+
+    <div class="channel-header">
+        <div class="header-content">
+            <h1>CLG LIFE WITH ME</h1>
+            <p>🎬 Watch All Our Amazing Videos | Scroll Down to See More</p>
+            <div class="channel-buttons">
+                <button class="btn-subscribe" onclick="openChannel()">🔴 View Full Channel</button>
+            </div>
+        </div>
+    </div>
+
+    <div class="videos-section">
+        <div class="videos-container">
+            <h2 style="font-size: 2.5rem; background: linear-gradient(120deg, #ff0000, #00ffd5); -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text; margin-bottom: 20px;">Latest Videos</h2>
+            <div class="videos-grid">
+                <div class="video-card">
+                    <div class="video-wrapper">
+                        <iframe src="https://www.youtube.com/embed/C58LfRRxSKQ" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
+                    </div>
+                    <div class="video-info">
+                        <span class="video-number">Video 01</span>
+                    </div>
+                </div>
+
+                <div class="video-card">
+                    <div class="video-wrapper">
+                        <iframe src="https://www.youtube.com/embed/RPmWpmqjkMo" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
+                    </div>
+                    <div class="video-info">
+                        <span class="video-number">Video 02</span>
+                    </div>
+                </div>
+
+                <div class="video-card">
+                    <div class="video-wrapper">
+                        <iframe src="https://www.youtube.com/embed/_HqTcR6MPnc" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
+                    </div>
+                    <div class="video-info">
+                        <span class="video-number">Video 03</span>
+                    </div>
+                </div>
+
+                <div class="video-card">
+                    <div class="video-wrapper">
+                        <iframe src="https://www.youtube.com/embed/Fn8xyxte8hg" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
+                    </div>
+                    <div class="video-info">
+                        <span class="video-number">Video 04</span>
+                    </div>
+                </div>
+
+                <div class="video-card">
+                    <div class="video-wrapper">
+                        <iframe src="https://www.youtube.com/embed/CBeWObra3mY" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
+                    </div>
+                    <div class="video-info">
+                        <span class="video-number">Video 05</span>
+                    </div>
+                </div>
+
+                <div class="video-card">
+                    <div class="video-wrapper">
+                        <iframe src="https://www.youtube.com/embed/KHhwl5PcFh8" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
+                    </div>
+                    <div class="video-info">
+                        <span class="video-number">Video 06</span>
+                    </div>
+                </div>
+
+                <div class="video-card">
+                    <div class="video-wrapper">
+                        <iframe src="https://www.youtube.com/embed/U0OePLAFot0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
+                    </div>
+                    <div class="video-info">
+                        <span class="video-number">Video 07</span>
+                    </div>
+                </div>
+
+                <div class="video-card">
+                    <div class="video-wrapper">
+                        <iframe src="https://www.youtube.com/embed/VjqDCPTN5Hg" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
+                    </div>
+                    <div class="video-info">
+                        <span class="video-number">Video 08</span>
+                    </div>
+                </div>
+
+                <div class="video-card">
+                    <div class="video-wrapper">
+                        <iframe src="https://www.youtube.com/embed/66pj1IWJxJ4" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
+                    </div>
+                    <div class="video-info">
+                        <span class="video-number">Video 09</span>
+                    </div>
+                </div>
+
+                <div class="video-card">
+                    <div class="video-wrapper">
+                        <iframe src="https://www.youtube.com/embed/glJ5qAeVXW8" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
+                    </div>
+                    <div class="video-info">
+                        <span class="video-number">Video 10</span>
+                    </div>
+                </div>
+
+                <div class="video-card">
+                    <div class="video-wrapper">
+                        <iframe src="https://www.youtube.com/embed/m3rJ0NNiMKE" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
+                    </div>
+                    <div class="video-info">
+                        <span class="video-number">Video 11</span>
+                    </div>
+                </div>
+
+                <div class="video-card">
+                    <div class="video-wrapper">
+                        <iframe src="https://www.youtube.com/embed/PkPECXL5v2E" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
+                    </div>
+                    <div class="video-info">
+                        <span class="video-number">Video 12</span>
+                    </div>
+                </div>
+
+                <div class="video-card">
+                    <div class="video-wrapper">
+                        <iframe src="https://www.youtube.com/embed/uHPkQRRoVP8" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
+                    </div>
+                    <div class="video-info">
+                        <span class="video-number">Video 13</span>
+                    </div>
+                </div>
+
+                <div class="video-card">
+                    <div class="video-wrapper">
+                        <iframe src="https://www.youtube.com/embed/dhvjdgHiv-w" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
+                    </div>
+                    <div class="video-info">
+                        <span class="video-number">Video 14</span>
+                    </div>
+                </div>
+
+                <div class="video-card">
+                    <div class="video-wrapper">
+                        <iframe src="https://www.youtube.com/embed/L3ARU0Lv_-E" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
+                    </div>
+                    <div class="video-info">
+                        <span class="video-number">Video 15</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+</div>
+
+<script>
+    window.addEventListener('scroll', () => {
+        // Parallax video motion - each video moves at different speed
+        document.querySelectorAll('.video-card').forEach((card, index) => {
+            const speed = (index % 5 + 1) * 0.15;
+            const offset = window.scrollY * speed;
+            card.style.transform = `translateY(${offset}px)`;
+        });
+    });
+
+    function openChannel() {
+        window.open("https://www.youtube.com/@clglifewithme", "_blank");
+    }
+
+    // Load videos dynamically
+    window.addEventListener('load', () => {
+        const videos = document.querySelectorAll('.video-card');
+        videos.forEach((video, index) => {
+            setTimeout(() => {
+                video.style.opacity = '1';
+            }, index * 100);
+        });
+    });
+</script>
+
+</body>
+</html>

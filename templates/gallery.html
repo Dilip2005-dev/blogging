@@ -1,0 +1,257 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Gallery - CLG LIFE WITH ME</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+    <style>
+        html {
+            overflow: auto;
+        }
+
+        .nav-menu {
+            position: fixed;
+            top: 20px;
+            left: 50%;
+            transform: translateX(-50%);
+            z-index: 100;
+            display: flex;
+            gap: 15px;
+            backdrop-filter: blur(10px);
+            padding: 15px 30px;
+            border-radius: 30px;
+            background: rgba(255, 0, 0, 0.1);
+            border: 2px solid rgba(255, 0, 0, 0.3);
+        }
+
+        .nav-link {
+            padding: 10px 20px;
+            background: linear-gradient(135deg, #ff0000, #cc0000);
+            color: white;
+            border: none;
+            border-radius: 20px;
+            cursor: pointer;
+            font-weight: bold;
+            font-size: 0.9rem;
+            text-decoration: none;
+            transition: all 0.3s;
+            display: inline-block;
+        }
+
+        .nav-link:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 10px 25px rgba(255, 0, 0, 0.6);
+        }
+
+        .nav-link.active {
+            background: linear-gradient(135deg, #00ffd5, #00cc99);
+            color: #0f0f0f;
+        }
+
+        body {
+            background: linear-gradient(135deg, #0f0f0f, #1a1a1a, #282828);
+            position: relative;
+            overflow-x: hidden;
+        }
+
+        .gallery-header {
+            width: 100%;
+            padding: 100px 50px 50px 50px;
+            background: linear-gradient(135deg, rgba(15, 15, 15, 0.95), rgba(26, 26, 26, 0.95), rgba(40, 40, 40, 0.95));
+            backdrop-filter: blur(10px);
+            border-bottom: 2px solid rgba(255, 0, 0, 0.3);
+        }
+
+        .gallery-header h1 {
+            font-size: 3.5rem;
+            background: linear-gradient(120deg, #ff0000, #00ffd5, #ff0000);
+            background-size: 200% auto;
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            animation: gradientShift 3s linear infinite;
+            margin-bottom: 15px;
+        }
+
+        @keyframes gradientShift {
+            0% { background-position: 0% center; }
+            100% { background-position: 200% center; }
+        }
+
+        .gallery-header p {
+            font-size: 1.3rem;
+            color: #ffffff;
+            margin-bottom: 30px;
+        }
+
+        .gallery-buttons {
+            display: flex;
+            gap: 20px;
+        }
+
+        .gallery-buttons button {
+            padding: 15px 40px;
+            font-size: 1.1rem;
+            border: none;
+            border-radius: 30px;
+            cursor: pointer;
+            transition: all 0.3s;
+            font-weight: bold;
+            text-transform: uppercase;
+        }
+
+        .btn-primary {
+            background: linear-gradient(135deg, #ff0000, #cc0000);
+            color: white;
+        }
+
+        .btn-primary:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 15px 30px rgba(255, 0, 0, 0.8);
+        }
+
+        .btn-back {
+            background: linear-gradient(135deg, #00ffd5, #00cc99);
+            color: #0f0f0f;
+        }
+
+        .btn-back:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 15px 30px rgba(0, 255, 213, 0.8);
+        }
+
+        .gallery-section {
+            padding: 60px 50px;
+        }
+
+        .gallery-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 30px;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .gallery-item {
+            background: rgba(26, 26, 26, 0.8);
+            border: 2px solid rgba(255, 0, 0, 0.2);
+            border-radius: 15px;
+            padding: 20px;
+            text-align: center;
+            cursor: pointer;
+            transition: all 0.3s;
+            animation: fadeInUp 0.6s ease-out forwards;
+            opacity: 0;
+        }
+
+        @keyframes fadeInUp {
+            from { opacity: 0; transform: translateY(30px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .gallery-item:nth-child(1) { animation-delay: 0.1s; }
+        .gallery-item:nth-child(2) { animation-delay: 0.2s; }
+        .gallery-item:nth-child(3) { animation-delay: 0.3s; }
+        .gallery-item:nth-child(4) { animation-delay: 0.4s; }
+        .gallery-item:nth-child(5) { animation-delay: 0.5s; }
+        .gallery-item:nth-child(6) { animation-delay: 0.6s; }
+
+        .gallery-item:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 20px 50px rgba(255, 0, 0, 0.4);
+            border-color: rgba(255, 0, 0, 0.5);
+        }
+
+        .gallery-icon {
+            font-size: 60px;
+            margin-bottom: 15px;
+        }
+
+        .gallery-item h3 {
+            font-size: 1.5rem;
+            color: #ff0000;
+            margin-bottom: 10px;
+        }
+
+        .gallery-item p {
+            color: #b0b0b0;
+            font-size: 1rem;
+        }
+
+        /* Floating YouTube icons */
+        .yt-float {
+            position: fixed;
+            font-size: 80px;
+            color: rgba(255, 0, 0, 0.08);
+            pointer-events: none;
+            animation: ytFloat 12s ease-in-out infinite;
+            z-index: 0;
+        }
+
+        .yt-1 { top: 15%; left: 3%; }
+        .yt-2 { top: 40%; right: 5%; animation-duration: 15s; }
+
+        @keyframes ytFloat {
+            0%, 100% { transform: translateY(0) rotate(0deg); }
+            50% { transform: translateY(-40px) rotate(20deg); }
+        }
+    </style>
+</head>
+<body>
+
+<div class="nav-menu">
+    <button class="nav-link" onclick="window.location.href='/'">Home</button>
+    <button class="nav-link" onclick="window.location.href='/page-02'">Videos</button>
+    <button class="nav-link active" onclick="window.location.href='/gallery'">Gallery</button>
+    <button class="nav-link" onclick="window.location.href='/community'">Community</button>
+    <button class="nav-link" onclick="window.location.href='/contact'">Contact</button>
+</div>
+
+<div class="yt-float yt-1">▶</div>
+<div class="yt-float yt-2">▶</div>
+
+<div class="gallery-header">
+    <h1>Gallery</h1>
+    <p>Explore our content collection and highlights</p>
+    <div class="gallery-buttons">
+        <button class="btn-primary">📸 Explore</button>
+    </div>
+</div>
+
+<div class="gallery-section">
+    <div class="gallery-grid">
+        <div class="gallery-item">
+            <div class="gallery-icon">🎥</div>
+            <h3>Videos</h3>
+            <p>All our amazing video content</p>
+        </div>
+        <div class="gallery-item">
+            <div class="gallery-icon">📸</div>
+            <h3>Photos</h3>
+            <p>Behind the scenes moments</p>
+        </div>
+        <div class="gallery-item">
+            <div class="gallery-icon">🎮</div>
+            <h3>Gaming</h3>
+            <p>Epic gaming sessions</p>
+        </div>
+        <div class="gallery-item">
+            <div class="gallery-icon">🎬</div>
+            <h3>Productions</h3>
+            <p>Professional productions</p>
+        </div>
+        <div class="gallery-item">
+            <div class="gallery-icon">🏆</div>
+            <h3>Achievements</h3>
+            <p>Milestones & awards</p>
+        </div>
+        <div class="gallery-item">
+            <div class="gallery-icon">⭐</div>
+            <h3>Highlights</h3>
+            <p>Best moments collection</p>
+        </div>
+    </div>
+</div>
+
+</body>
+</html>

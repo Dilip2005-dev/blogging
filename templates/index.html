@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>3D Flask Website</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+    <style>
+        html {
+            overflow: auto;
+        }
+
+        body {
+            opacity: 1;
+            transition: opacity 0.3s ease-in;
+        }
+
+        .nav-menu {
+            position: fixed;
+            top: 20px;
+            left: 50%;
+            transform: translateX(-50%);
+            z-index: 100;
+            display: flex;
+            gap: 15px;
+            backdrop-filter: blur(10px);
+            padding: 15px 30px;
+            border-radius: 30px;
+            background: rgba(255, 0, 0, 0.1);
+            border: 2px solid rgba(255, 0, 0, 0.3);
+        }
+
+        .nav-link {
+            padding: 10px 20px;
+            background: linear-gradient(135deg, #ff0000, #cc0000);
+            color: white;
+            border: none;
+            border-radius: 20px;
+            cursor: pointer;
+            font-weight: bold;
+            font-size: 0.9rem;
+            text-decoration: none;
+            transition: all 0.3s;
+            display: inline-block;
+        }
+
+        .nav-link:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 10px 25px rgba(255, 0, 0, 0.6);
+        }
+
+        .nav-link.active {
+            background: linear-gradient(135deg, #00ffd5, #00cc99);
+            color: #0f0f0f;
+        }
+
+        .container {
+            margin-top: 100px;
+        }
+    </style>
+</head>
+<body>
+
+<div class="nav-menu">
+    <button class="nav-link active" onclick="scrollToSection('home')">Home</button>
+    <button class="nav-link" onclick="window.location.href='/page-02'">Videos</button>
+    <button class="nav-link" onclick="window.location.href='/gallery'">Gallery</button>
+    <button class="nav-link" onclick="window.location.href='/community'">Community</button>
+    <button class="nav-link" onclick="window.location.href='/contact'">Contact</button>
+</div>
+
+<div class="container">
+
+    <div class="text">
+        <h1>CLG LIFE WITH ME</h1>
+        <p>please subcribe to my channel</p>
+        <button onclick="window.location.href='/page-02'">Explore</button>
+    </div>
+
+    <div class="spline">
+        <iframe 
+            src="https://www.youtube.com/embed/C58LfRRxSKQ"
+            title="YouTube video player"
+            frameborder="0"
+            allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+            allowfullscreen>
+        </iframe>
+    </div>
+
+</div>
+
+<script>
+    function scrollToSection(section) {
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+</script>
+
+</body>
+</html>
